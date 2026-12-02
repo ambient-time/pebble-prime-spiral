@@ -42,7 +42,7 @@ def main():
             assert report['secondsChanged'] and report['naturalNoonRollover'] and report['naturalMidnightRollover']
             assert all((ROOT/file).is_file() for file in report['frames'])
             reports[platform]=report
-    out=ROOT/'release';out.mkdir(exist_ok=True)
+    out=ROOT/'build/release';out.mkdir(parents=True,exist_ok=True)
     shutil.copy2(pbw,out/f'prime-spiral-{source["version"]}.pbw')
     evidence=ROOT/'evidence';evidence.mkdir(exist_ok=True)
     summary={'version':source['version'],'pbwSHA256':digest,'platforms':{}}

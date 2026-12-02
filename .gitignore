@@ -3,3 +3,7 @@ build/
 __pycache__/
 *.pyc
 .DS_Store
+/release/*.pbw
+/release/*.zip
+/release/SHA256SUMS
+/evidence/*.log
