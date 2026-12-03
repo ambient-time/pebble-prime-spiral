@@ -30,9 +30,7 @@ network access.
 
 Prime Spiral is not on the Pebble Appstore. Build it from source using the
 commands below, then install the resulting PBW with the Pebble phone app or
-`pebble install`. Published downloads belong on
-[GitHub Releases](https://github.com/ambient-time/pebble-prime-spiral/releases);
-generated packages are not tracked in this repository.
+`pebble install`.
 
 ## Build and test
 
