@@ -27,8 +27,8 @@ def normalize(data):
 def main(pebble):
     source=json.loads((ROOT/'package.json').read_text())
     slug=source['name'];version=source['version']
-    archive=ROOT/'release'/f'{slug}-{version}-source.zip'
-    production=ROOT/'release'/f'{slug}-{version}.pbw'
+    archive=ROOT/'build/release'/f'{slug}-{version}-source.zip'
+    production=ROOT/'build/release'/f'{slug}-{version}.pbw'
     temp=Path(tempfile.mkdtemp(prefix=slug+'-independent-'))
     checkout=temp/slug;checkout.mkdir()
     try:
@@ -37,8 +37,10 @@ def main(pebble):
             assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in z.namelist())
             z.extractall(checkout)
         process=subprocess.run(['make','build','PEBBLE='+pebble],cwd=checkout,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT)
-        (ROOT/'evidence/independent-build.log').write_text(process.stdout)
-        assert process.returncode==0,'Independent build failed; see evidence/independent-build.log'
+        log=ROOT/'build/evidence/independent-build.log'
+        log.parent.mkdir(parents=True,exist_ok=True)
+        log.write_text(process.stdout)
+        assert process.returncode==0,'Independent build failed; see build/evidence/independent-build.log'
         rebuilt=checkout/'build'/f'{slug}.pbw'
         proof={'sourceZipSHA256':sha(archive),'productionPBWSHA256':sha(production),'independentPBWSHA256':sha(rebuilt),
                'sdk':'4.33.1','hostTestsPassed':True,'sixTargetBuildPassed':True,'payloadChecks':{}}

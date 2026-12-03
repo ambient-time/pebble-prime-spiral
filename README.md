@@ -28,10 +28,9 @@ network access.
 
 ## Install
 
-Prime Spiral is not on the Pebble Appstore. Install
-[release/prime-spiral-1.0.1.pbw](release/prime-spiral-1.0.1.pbw) with the
-Pebble phone app or `pebble install`, or build it from source. `release/`
-also has the source ZIP and SHA-256 checksums for each version.
+Prime Spiral is not on the Pebble Appstore. Build it from source using the
+commands below, then install the resulting PBW with the Pebble phone app or
+`pebble install`.
 
 ## Build and test
 
@@ -46,8 +45,9 @@ pebble build --sdk 4.33.1
 ```
 
 Pebble names the output after the project directory: in a directory named
-`prime-spiral`, it is `build/prime-spiral.pbw`. The source ZIP holds the
-project at its root and builds on its own.
+`prime-spiral`, it is `build/prime-spiral.pbw`. Packaging writes the versioned
+PBW, source ZIP, and `SHA256SUMS` to `build/release/`. The source ZIP holds
+the project at its root and builds on its own.
 
 The emulator scripts need the Python environment that has `pebble-tool`. Run
 each platform before packaging:
@@ -67,8 +67,9 @@ Each capture uses a fresh emulator profile. The checks cover installation,
 logs, changing seconds, natural noon and midnight rollovers, a wrist tap, and
 the return to one update per second. Packaging verifies each platform's
 application and resource CRC, the metadata and the evidence hash.
-[evidence/README.md](evidence/README.md) describes the results. Build logs in
-earlier commits contain absolute paths from the original build machine.
+[evidence/README.md](evidence/README.md) describes the results. The independent
+build writes its raw log to ignored `build/evidence/independent-build.log`
+and its concise proof to `evidence/independent-build.json`.
 
 ## How the port works
 
